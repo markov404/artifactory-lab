@@ -2,3 +2,12 @@
 myapp/
 deploy/
 *.tar.gz
+.env
+.env.*
+!.env.example
+.netrc
+.secrets/
+.venv/
+__pycache__/
+reports/private/
+.tools/

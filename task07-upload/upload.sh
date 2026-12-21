@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# upload.sh — публикация готового архива в Artifactory
-# ВПИШИТЕ свой пароль администратора:
-PASSWORD="____"
-VERSION="1.0.0"
-
-curl -u admin:$PASSWORD -T myapp-$VERSION.tar.gz \
-  http://localhost:8081/artifactory/myapp-local/myapp/$VERSION/myapp-$VERSION.tar.gz
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+source "$ROOT/scripts/common.sh"
+VERSION="${1:-1.0.0}"
+check_version "$VERSION"
+FILE="${2:-$ROOT/task06-build-app/myapp-$VERSION.tar.gz}"
+api -T "$FILE" "$ART_URL/$REPO/myapp/$VERSION/myapp-$VERSION.tar.gz"
+printf '\n'
