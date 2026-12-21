@@ -1,0 +1,10 @@
+Домашнее задание 2. JFrog Artifactory: pro01–pro10.
+
+Открытый репозиторий:
+https://github.com/markov404/artifactory-lab
+
+Отчёт:
+https://github.com/markov404/artifactory-lab/blob/main/reports/HW2.md
+
+Описание решения и ответы на вопросы:
+https://github.com/markov404/artifactory-lab/blob/main/SOLUTION.md

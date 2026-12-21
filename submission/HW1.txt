@@ -1,0 +1,10 @@
+Домашнее задание 1. JFrog Artifactory: task01–task15.
+
+Открытый репозиторий:
+https://github.com/markov404/artifactory-lab
+
+Отчёт:
+https://github.com/markov404/artifactory-lab/blob/main/reports/HW1.md
+
+Описание решения и команды запуска:
+https://github.com/markov404/artifactory-lab/blob/main/SOLUTION.md

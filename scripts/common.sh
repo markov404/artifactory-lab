@@ -21,7 +21,7 @@ check_version() {
 versions() {
   api "$ART_URL/api/storage/$REPO/myapp/" |
     "$PYTHON" -c 'import json,re,sys; data=json.load(sys.stdin); print("\n".join(c["uri"].lstrip("/") for c in data["children"] if c.get("folder") and re.fullmatch(r"/[0-9]+\.[0-9]+\.[0-9]+",c["uri"])))' |
-    sed '/^$/d' | sort -V
+    tr -d '\r' | sed '/^$/d' | sort -V
 }
 
 checksum() {
@@ -30,5 +30,5 @@ checksum() {
 
 remote_checksum() {
   api "$ART_URL/api/storage/$1" |
-    "$PYTHON" -c 'import json,sys; print(json.load(sys.stdin)["checksums"]["sha256"])'
+    "$PYTHON" -c 'import json,sys; print(json.load(sys.stdin)["checksums"]["sha256"])' | tr -d '\r'
 }
