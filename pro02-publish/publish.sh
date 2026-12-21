@@ -1,27 +1,39 @@
 #!/usr/bin/env bash
-# publish.sh — упаковка и публикация артефакта с проверкой результата
-# Использование: ./publish.sh <версия>
 set -euo pipefail
-
-VERSION="${1:?Использование: ./publish.sh <версия>}"
-PASSWORD="____"   # ВПИШИТЕ пароль
-REPO="myapp-local"
-ART_URL="http://localhost:8081/artifactory"
-ART_NAME="myapp-$VERSION.tar.gz"
-
-# 1. ВПИШИТЕ команду упаковки каталога myapp в архив $ART_NAME
-#    (вы делали это в задании 6):
-____
-
-# 2. Загружаем и запоминаем HTTP-код ответа
-CODE=$(curl -s -u "admin:$PASSWORD" -o /dev/null -w "%{http_code}" \
-  -T "$ART_NAME" \
-  "$ART_URL/$REPO/myapp/$VERSION/$ART_NAME")
-
-# 3. ВПИШИТЕ код успешной загрузки:
-if [[ "$CODE" == "____" ]]; then
-  echo "Опубликовано: $REPO/myapp/$VERSION/$ART_NAME"
-else
-  echo "Ошибка публикации: HTTP $CODE" >&2
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+source "$ROOT/scripts/common.sh"
+VERSION="${1:??????????????: publish.sh <??????>}"
+check_version "$VERSION"
+APP_DIR="${APP_DIR:-$ROOT/pro02-publish/myapp}"
+if [[ ! -f "$APP_DIR/main.py" || ! -f "$APP_DIR/VERSION" ]]; then
+  echo "?????? ??????????: ??? myapp/main.py ??? myapp/VERSION ? $APP_DIR" >&2
   exit 1
 fi
+ACTUAL=$(tr -d '\r\n' < "$APP_DIR/VERSION")
+if [[ "$ACTUAL" != "$VERSION" ]]; then
+  echo "?????? ??????????: ????????? $VERSION, ? ? myapp/VERSION ??????? $ACTUAL" >&2
+  exit 1
+fi
+WORK=$(mktemp -d)
+trap 'rm -rf -- "$WORK"' EXIT
+ART_NAME="myapp-$VERSION.tar.gz"
+tar -czf "$WORK/$ART_NAME" -C "$APP_DIR" .
+SUM=$(checksum "$WORK/$ART_NAME")
+if ! CODE=$(curl --connect-timeout 10 --max-time 120 -sS -u "$ART_USER:$PASSWORD" \
+  -o "$WORK/response.json" -w '%{http_code}' \
+  -H "X-Checksum-Sha256:$SUM" -T "$WORK/$ART_NAME" \
+  "$ART_URL/$REPO/myapp/$VERSION/$ART_NAME"); then
+  echo '?????? ??????????: ??? ?????????? ? Artifactory' >&2
+  exit 1
+fi
+if [[ "$CODE" != 201 ]]; then
+  echo "?????? ??????????: HTTP $CODE" >&2
+  cat "$WORK/response.json" >&2
+  exit 1
+fi
+api -o "$WORK/download.tar.gz" "$ART_URL/$REPO/myapp/$VERSION/$ART_NAME"
+[[ "$(checksum "$WORK/download.tar.gz")" == "$SUM" ]] || {
+  echo '??????: SHA-256 ????? ?????????? ?? ?????????' >&2; exit 1;
+}
+echo "????????????: $REPO/myapp/$VERSION/$ART_NAME (HTTP $CODE)"
+echo "SHA-256: $SUM; ???????? ?????????? ?????????"
