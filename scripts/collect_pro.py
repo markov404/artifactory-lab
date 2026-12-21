@@ -35,12 +35,18 @@ def release_versions():
 
 
 def main():
+    # Task14 уже записан в отчёт; убираем его экспериментальную папку,
+    # чтобы pro01 проверял ровно пять релизов 1.0.0–1.0.4.
+    response = SESSION.delete(URL + "/myapp-local/myapp/1.0.1-checked/", timeout=60)
+    assert response.status_code in (204, 404), response.text
+    save("pro01-remove-experiment.txt", f"DELETE myapp-local/myapp/1.0.1-checked/\nHTTP {response.status_code}")
     for version in ("1.0.2", "1.0.3", "1.0.4"):
         shell("task06-build-app/build.sh", version, name=f"pro01-build-{version}.txt")
         shell("task07-upload/upload.sh", version, name=f"pro01-upload-{version}.txt")
     save("pro01-before.json", get("api/storage/myapp-local/myapp/").json())
     shell("pro01-cleanup/cleanup.sh", name="pro01-cleanup.txt")
     assert release_versions() == ["/1.0.3", "/1.0.4"]
+    assert {c["uri"] for c in get("api/storage/myapp-local/myapp/").json()["children"]} == {"/1.0.3", "/1.0.4"}
     save("pro01-after.json", get("api/storage/myapp-local/myapp/").json())
     output = shell("pro01-cleanup/cleanup.sh", name="pro01-repeat.txt")
     assert "Удалять нечего" in output

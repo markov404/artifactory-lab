@@ -21,7 +21,7 @@ BASE = [
     ("15. AQL", ["task15-all.json", "task15-version-1.0.0.json"]),
 ]
 PRO = [
-    ("01. Retention", ["pro01-before.json", "pro01-cleanup.txt", "pro01-after.json", "pro01-repeat.txt"]),
+    ("01. Retention", ["pro01-remove-experiment.txt", "pro01-before.json", "pro01-cleanup.txt", "pro01-after.json", "pro01-repeat.txt"]),
     ("02. Публикация", ["pro02-success.txt", "pro02-wrong-password.txt"]),
     ("03. Деплой последней версии", ["pro03-before.txt", "pro03-publish-next.txt", "pro03-after.txt"]),
     ("04. Права доступа", ["pro04-permissions.txt", "pro04-permission.png"]),
@@ -60,7 +60,7 @@ def render(name, title, sections):
                       (ROOT / "task13-pipe/info.sh").read_text(encoding="utf-8"), "```", ""])
     else:
         lines.extend(["## Пояснения", "",
-                      "В pro01 учитываются только релизные папки X.Y.Z. Проверочная папка `1.0.1-checked` из task14 сохранена отдельно. Из пяти релизов 1.0.0–1.0.4 после очистки остаются 1.0.3 и 1.0.4. Повторный запуск ничего не удаляет.", "",
+                      "В pro01 учитываются релизные папки X.Y.Z. После записи результатов task14 его проверочная папка `1.0.1-checked` удалена при подготовке pro01. Из пяти релизов 1.0.0–1.0.4 после очистки остаются ровно две папки: 1.0.3 и 1.0.4. Повторный запуск ничего не удаляет.", "",
                       "В pro09 версия приложения подготовлена как 1.3.0. Запрос 9.9.9 с таким приложением отклоняется на этапе публикации: номер архива должен совпадать с VERSION.", "",
                       "В pro10 GitHub Actions собирает и сохраняет архив. Публикация в Artifactory явно пропущена: адрес общего стенда и Secrets не заданы. Это допускается условием pro10; localhost ноутбука недоступен с GitHub-hosted runner.", "",
                       "Готовый workflow: [.github/workflows/publish.yml](../.github/workflows/publish.yml). Письменные ответы: [SOLUTION.md](../SOLUTION.md#ответы-на-вопросы).", ""])

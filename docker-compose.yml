@@ -23,6 +23,13 @@ services:
         condition: service_healthy
     environment:
       JF_JFCONNECT_ENABLED: "false"   # без этого UI может не открываться
+      # Лабораторный стенд на машине с 8 ГБ RAM: ограничиваем heap сервисов.
+      JF_SHARED_EXTRAJAVAOPTS: "-Xms128m -Xmx768m"
+      JF_ACCESS_EXTRAJAVAOPTS: "-Xms64m -Xmx384m"
+      JF_JFCONFIG_EXTRAJAVAOPTS: "-Xms64m -Xmx256m"
+      JF_JFBUS_EXTRAJAVAOPTS: "-Xms64m -Xmx256m"
+      JF_TOPOLOGY_EXTRAJAVAOPTS: "-Xms64m -Xmx256m"
+      NODE_OPTIONS: "--max-old-space-size=256"
       JF_SHARED_DATABASE_TYPE: postgresql
       JF_SHARED_DATABASE_DRIVER: org.postgresql.Driver
       JF_SHARED_DATABASE_URL: jdbc:postgresql://postgres:5432/artifactory
