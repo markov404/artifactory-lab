@@ -1,0 +1,6 @@
+﻿./
+./main.py
+./VERSION
+./
+./main.py
+./VERSION

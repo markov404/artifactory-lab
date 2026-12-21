@@ -96,6 +96,36 @@ export PYTHON=python3  # В Git Bash при необходимости: python
 совпадать с содержимым приложения. Это предотвращает ошибочную маркировку
 и делает отрицательную проверку из pro09 воспроизводимой.
 
+## Повторение проверок
+
+После подготовки UI, репозиториев и прав можно повторить проверки API:
+
+```bash
+python -m pip install -r scripts/requirements.txt
+python scripts/collect_base.py
+# Сначала сохраните снимки task03, task04, task08 и task11.
+# pro01 удалит старые релизы из myapp-local.
+python scripts/collect_pro.py
+python scripts/make_reports.py
+```
+
+В Windows при наличии системного WSL вместо Git Bash задайте
+`BASH_EXE='C:/Program Files/Git/bin/bash.exe'` для Python-проверок.
+Для `collect_pro.py` нужен `DEVELOPER_PASSWORD` в окружении.
+Команды сохраняют фактические выводы в `reports/evidence/` и останавливаются
+при провале проверки. Скриншоты из UI добавляются отдельно. Сборщик отчётов
+отказывается формировать отчёт, если обязательного подтверждения нет.
+
+Скрипт сборки из задания 6 создаёт исходники в `task06-build-app/myapp/`.
+Для отдельного запуска публикации их можно подготовить так:
+
+```bash
+bash task06-build-app/build.sh 1.3.0
+mkdir -p pro02-publish/myapp
+cp task06-build-app/myapp/main.py task06-build-app/myapp/VERSION pro02-publish/myapp/
+bash pro09-pipeline/pipeline.sh 1.3.0
+```
+
 ## Ответы на вопросы
 
 **Почему CI-пользователю не дают удалять?** Для публикации нового артефакта

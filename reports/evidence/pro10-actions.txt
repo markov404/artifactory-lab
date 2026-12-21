@@ -1,0 +1,185 @@
+﻿build-and-publish	Set up job	﻿2026-12-21T15:32:09.2349339Z Current runner version: '2.338.2'
+build-and-publish	Set up job	2026-12-21T15:32:09.2378991Z ##[group]Runner Image Provisioner
+build-and-publish	Set up job	2026-12-21T15:32:09.2380005Z Hosted Compute Agent
+build-and-publish	Set up job	2026-12-21T15:32:09.2380731Z Version: 20261207.648
+build-and-publish	Set up job	2026-12-21T15:32:09.2381550Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+build-and-publish	Set up job	2026-12-21T15:32:09.2382618Z Build Date: 2026-12-07T12:11:09Z
+build-and-publish	Set up job	2026-12-21T15:32:09.2383538Z Worker ID: {b56803aa-65ae-4c21-9e29-831a6a4e7ad8}
+build-and-publish	Set up job	2026-12-21T15:32:09.2384434Z Region: eastus
+build-and-publish	Set up job	2026-12-21T15:32:09.2385127Z Cloud: Azure
+build-and-publish	Set up job	2026-12-21T15:32:09.2385889Z ##[endgroup]
+build-and-publish	Set up job	2026-12-21T15:32:09.2388511Z ##[group]Operating System
+build-and-publish	Set up job	2026-12-21T15:32:09.2389278Z Ubuntu
+build-and-publish	Set up job	2026-12-21T15:32:09.2390057Z 26.04.1
+build-and-publish	Set up job	2026-12-21T15:32:09.2390695Z LTS
+build-and-publish	Set up job	2026-12-21T15:32:09.2391418Z ##[endgroup]
+build-and-publish	Set up job	2026-12-21T15:32:09.2392304Z ##[group]Runner Image
+build-and-publish	Set up job	2026-12-21T15:32:09.2393067Z Image: ubuntu-26.04
+build-and-publish	Set up job	2026-12-21T15:32:09.2393858Z Version: 20261214.36.1
+build-and-publish	Set up job	2026-12-21T15:32:09.2395179Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+build-and-publish	Set up job	2026-12-21T15:32:09.2397553Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+build-and-publish	Set up job	2026-12-21T15:32:09.2398774Z ##[endgroup]
+build-and-publish	Set up job	2026-12-21T15:32:09.2400215Z ##[group]GITHUB_TOKEN Permissions
+build-and-publish	Set up job	2026-12-21T15:32:09.2402707Z Contents: read
+build-and-publish	Set up job	2026-12-21T15:32:09.2403615Z Metadata: read
+build-and-publish	Set up job	2026-12-21T15:32:09.2404309Z ##[endgroup]
+build-and-publish	Set up job	2026-12-21T15:32:09.2406563Z Secret source: Actions
+build-and-publish	Set up job	2026-12-21T15:32:09.2407744Z Cache mode: write
+build-and-publish	Set up job	2026-12-21T15:32:09.2409089Z Prepare workflow directory
+build-and-publish	Set up job	2026-12-21T15:32:09.2989938Z Prepare all required actions
+build-and-publish	Set up job	2026-12-21T15:32:09.3070091Z Getting action download info
+build-and-publish	Set up job	2026-12-21T15:32:09.6148693Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build-and-publish	Set up job	2026-12-21T15:32:09.7574793Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+build-and-publish	Set up job	2026-12-21T15:32:09.9171341Z Complete job name: build-and-publish
+build-and-publish	Run actions/checkout@v4	﻿2026-12-21T15:32:09.9839788Z ##[group]Run actions/checkout@v4
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9840561Z with:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9840988Z   repository: markov404/artifactory-lab
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9844527Z   token: ***
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9844921Z   ssh-strict: true
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9845315Z   ssh-user: git
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9845716Z   persist-credentials: true
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9846157Z   clean: true
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9846546Z   sparse-checkout-cone-mode: true
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9847010Z   fetch-depth: 1
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9847394Z   fetch-tags: false
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9847782Z   show-progress: true
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9848183Z   lfs: false
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9848543Z   submodules: false
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9848946Z   set-safe-directory: true
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9849395Z   allow-unsafe-pr-checkout: false
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9850007Z env:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9850376Z   ART_URL: 
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9850731Z   ART_USER: 
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9851101Z   ART_PASSWORD: 
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:09.9851482Z ##[endgroup]
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0669773Z Syncing repository: markov404/artifactory-lab
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0672356Z ##[group]Getting Git version info
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0673535Z Working directory is '/home/runner/work/artifactory-lab/artifactory-lab'
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0675181Z [command]/usr/bin/git version
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0675926Z git version 2.56.1
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0679910Z ##[endgroup]
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0692447Z Temporarily overriding HOME='/home/runner/work/_temp/34fdd75a-6f93-499f-a033-7c88ec71c360' before making global git config changes
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0694557Z Adding repository directory to the temporary git global config as a safe directory
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0696561Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/artifactory-lab/artifactory-lab
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0773783Z Deleting the contents of '/home/runner/work/artifactory-lab/artifactory-lab'
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0776178Z ##[group]Initializing the repository
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0780173Z [command]/usr/bin/git init /home/runner/work/artifactory-lab/artifactory-lab
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0857484Z hint: Using 'master' as the name for the initial branch. This default branch name
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0858703Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0859564Z hint: to use in all of your new repositories, which will suppress this warning,
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0860217Z hint: call:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0860582Z hint:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0861041Z hint: 	git config --global init.defaultBranch <name>
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0861579Z hint:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0862347Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0863150Z hint: 'development'. The just-created branch can be renamed via this command:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0863784Z hint:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0864153Z hint: 	git branch -m <name>
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0864571Z hint:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0865441Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0867212Z Initialized empty Git repository in /home/runner/work/artifactory-lab/artifactory-lab/.git/
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0881031Z [command]/usr/bin/git remote add origin https://github.com/markov404/artifactory-lab
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0942333Z ##[endgroup]
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0943185Z ##[group]Disabling automatic garbage collection
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0945758Z [command]/usr/bin/git config --local gc.auto 0
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0977943Z ##[endgroup]
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0978718Z ##[group]Setting up auth
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.0983956Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.1016524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.1388821Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.1424099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.1672311Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.1703798Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.1937631Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.2081166Z ##[endgroup]
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.2082200Z ##[group]Fetching the repository
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.2090209Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2e813efa1203f9f09ffc3a5e1a822241554d9440:refs/remotes/origin/main
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4178898Z From https://github.com/markov404/artifactory-lab
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4179875Z  * [new ref]         2e813efa1203f9f09ffc3a5e1a822241554d9440 -> origin/main
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4183430Z ##[endgroup]
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4184053Z ##[group]Determining the checkout info
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4185417Z ##[endgroup]
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4190196Z [command]/usr/bin/git sparse-checkout disable
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4396972Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4457921Z ##[group]Checking out the ref
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4460276Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4542296Z Switched to a new branch 'main'
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4546366Z branch 'main' set up to track 'origin/main'.
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4551311Z ##[endgroup]
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4587748Z [command]/usr/bin/git log -1 --format=%H
+build-and-publish	Run actions/checkout@v4	2026-12-21T15:32:10.4609601Z 2e813efa1203f9f09ffc3a5e1a822241554d9440
+build-and-publish	Подготовить приложение	﻿2026-12-21T15:32:10.4797433Z ##[group]Run mkdir -p myapp
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4797959Z [36;1mmkdir -p myapp[0m
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4798440Z [36;1mecho "print('hello from CI')" > myapp/main.py[0m
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4799174Z [36;1mecho "$GITHUB_RUN_NUMBER" > myapp/VERSION[0m
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4836536Z shell: /usr/bin/bash -e {0}
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4836985Z env:
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4837317Z   ART_URL: 
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4837648Z   ART_USER: 
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4837976Z   ART_PASSWORD: 
+build-and-publish	Подготовить приложение	2026-12-21T15:32:10.4838322Z ##[endgroup]
+build-and-publish	Упаковать артефакт	﻿2026-12-21T15:32:10.4970473Z ##[group]Run tar -czf "myapp-$GITHUB_RUN_NUMBER.tar.gz" -C myapp .
+build-and-publish	Упаковать артефакт	2026-12-21T15:32:10.4971177Z [36;1mtar -czf "myapp-$GITHUB_RUN_NUMBER.tar.gz" -C myapp .[0m
+build-and-publish	Упаковать артефакт	2026-12-21T15:32:10.5000562Z shell: /usr/bin/bash -e {0}
+build-and-publish	Упаковать артефакт	2026-12-21T15:32:10.5000999Z env:
+build-and-publish	Упаковать артефакт	2026-12-21T15:32:10.5001331Z   ART_URL: 
+build-and-publish	Упаковать артефакт	2026-12-21T15:32:10.5001665Z   ART_USER: 
+build-and-publish	Упаковать артефакт	2026-12-21T15:32:10.5002187Z   ART_PASSWORD: 
+build-and-publish	Упаковать артефакт	2026-12-21T15:32:10.5002539Z ##[endgroup]
+build-and-publish	Проверить наличие стенда	﻿2026-12-21T15:32:10.5183965Z ##[group]Run if [[ -n "$ART_URL" && -n "$ART_USER" && -n "$ART_PASSWORD" ]]; then
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5184732Z [36;1mif [[ -n "$ART_URL" && -n "$ART_USER" && -n "$ART_PASSWORD" ]]; then[0m
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5185340Z [36;1m  echo 'configured=true' >> "$GITHUB_OUTPUT"[0m
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5185806Z [36;1melse[0m
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5186201Z [36;1m  echo 'configured=false' >> "$GITHUB_OUTPUT"[0m
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5186861Z [36;1m  echo '::notice::Secrets стенда не заданы; архив собран, публикация пропущена.'[0m
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5187443Z [36;1mfi[0m
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5217223Z shell: /usr/bin/bash -e {0}
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5217634Z env:
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5217950Z   ART_URL: 
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5218273Z   ART_USER: 
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5218601Z   ART_PASSWORD: 
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5218939Z ##[endgroup]
+build-and-publish	Проверить наличие стенда	2026-12-21T15:32:10.5280806Z ##[notice]Secrets стенда не заданы; архив собран, публикация пропущена.
+build-and-publish	Сохранить архив сборки	﻿2026-12-21T15:32:10.5405682Z ##[group]Run actions/upload-artifact@v4
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5406189Z with:
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5406516Z   name: myapp-1
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5406871Z   path: myapp-1.tar.gz
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5407255Z   if-no-files-found: warn
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5407661Z   compression-level: 6
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5408022Z   overwrite: false
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5408386Z   include-hidden-files: false
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5408770Z env:
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5409137Z   ART_URL: 
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5409463Z   ART_USER: 
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5409792Z   ART_PASSWORD: 
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.5410128Z ##[endgroup]
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.6715728Z (node:2123) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.6716965Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.6752645Z With the provided path, there will be 1 file uploaded
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.6774091Z Artifact name is valid!
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.6777320Z Root directory input is valid!
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.8659673Z Beginning upload of artifact content to blob storage
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.8803663Z (node:2123) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.9067937Z Uploaded bytes 348
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.9301250Z Finished uploading artifact content to blob storage!
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.9302720Z SHA256 digest of uploaded artifact zip is e89320e726e795eddb4dcda9c8b63921acc2396f516d6ebbbf7534eaa66686a5
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:10.9303708Z Finalizing artifact upload
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:11.2759189Z Artifact myapp-1.zip successfully finalized. Artifact ID 17452522973
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:11.2761141Z Artifact myapp-1 has been successfully uploaded! Final size is 348 bytes. Artifact ID is 17452522973
+build-and-publish	Сохранить архив сборки	2026-12-21T15:32:11.2766411Z Artifact download URL: https://github.com/markov404/artifactory-lab/actions/runs/50834957928/artifacts/17452522973
+build-and-publish	Post Run actions/checkout@v4	﻿2026-12-21T15:32:11.3066066Z Post job cleanup.
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.3805132Z [command]/usr/bin/git version
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.3842358Z git version 2.56.1
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.3873896Z Temporarily overriding HOME='/home/runner/work/_temp/39f2668b-67d4-44bd-8044-c902bae5de22' before making global git config changes
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.3878247Z Adding repository directory to the temporary git global config as a safe directory
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.3881965Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/artifactory-lab/artifactory-lab
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.3912338Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.3945824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.4234468Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.4262698Z http.https://github.com/.extraheader
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.4270899Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.4303656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.4584826Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build-and-publish	Post Run actions/checkout@v4	2026-12-21T15:32:11.4615539Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build-and-publish	Complete job	﻿2026-12-21T15:32:11.4992677Z Cleaning up orphan processes
+build-and-publish	Complete job	2026-12-21T15:32:11.5442075Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
