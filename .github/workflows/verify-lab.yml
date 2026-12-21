@@ -8,6 +8,10 @@ on:
         type: choice
         options: [probe, full]
         default: probe
+      ui_actions:
+        description: Дополнительные шаги UI в формате JSON
+        type: string
+        default: '[]'
 
 permissions:
   contents: read
@@ -21,6 +25,7 @@ jobs:
       ART_USER: admin
       PYTHON: python
       PYTHONIOENCODING: utf-8
+      UI_ACTIONS: ${{ inputs.ui_actions }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +40,7 @@ jobs:
           Path('reports/evidence').mkdir(parents=True, exist_ok=True)
           with open(os.environ['GITHUB_ENV'], 'a') as stream:
               for key in ['ART_PASSWORD', 'DEVELOPER_PASSWORD']:
-                  value = secrets.token_urlsafe(24)
+                  value = 'Lab-9!' + secrets.token_urlsafe(24)
                   print('::add-mask::' + value)
                   stream.write(key + '=' + value + '\n')
           PY
